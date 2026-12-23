@@ -15,4 +15,16 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'com.h2database:h2:2.1.214'
+
+    // JUnit 5, Mockito, MockMvc, AssertJ
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // Gradle 9 nu mai adauga singur launcher-ul JUnit, trebuie declarat
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
 }
